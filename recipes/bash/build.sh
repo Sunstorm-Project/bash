@@ -5,6 +5,7 @@ SHA256="0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba"
 
 build_bash() {
     banner "Building: bash ${VERSION}"
+    ensure_deps bash || return 1
     local dest="${STAGING}/bash"
     rm -rf "$dest" "${WORK}/bash-${VERSION}"
 
@@ -25,6 +26,8 @@ build_bash() {
     cd "$builddir"
 
     source_sst_cache
+    # The target links libsolcompat, which supplies getrandom.
+    local -x ac_cv_func_getrandom=yes
 
     log "  Configuring bash..."
     "${WORK}/bash-${VERSION}/configure" \
