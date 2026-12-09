@@ -1,7 +1,7 @@
 PKG_CODE="SSTbash"
 VERSION="5.3"
 URL="https://ftpmirror.gnu.org/gnu/bash/bash-5.3.tar.gz"
-SHA256=""
+SHA256="0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba"
 
 build_bash() {
     banner "Building: bash ${VERSION}"
@@ -9,6 +9,7 @@ build_bash() {
     rm -rf "$dest" "${WORK}/bash-${VERSION}"
 
     download "${URL}" "${SOURCES}/bash-${VERSION}.tar.gz"
+    verify_sha256 "${SOURCES}/bash-${VERSION}.tar.gz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/bash-${VERSION}.tar.gz"
 
     # bash cross-compilation: manual instead of std_cross_build because
